@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#128fe8">
+  <meta name="description" content="Two moves. 30 seconds. See how much aura a cat in a straw hat can farm.">
+  <title>Aura Farmer</title>
+  <link rel="icon" href="assets/farmer.png">
+  <link rel="preload" as="image" href="assets/valley.png">
+  <link rel="preload" as="image" href="assets/farmer.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="deck.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="stage" data-screen="home">
+    <div id="sky"></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <div id="mascot" aria-hidden="true">
+      <div class="shade"></div>
+      <div class="hovercat">
+        <div id="sprite" data-pose="idle">
+          <img class="farmer" src="assets/farmer.png" alt="" draggable="false">
+          <img class="poses" src="assets/reactions.png" alt="" draggable="false">
+          <i class="glint"></i>
+        </div>
+      </div>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <header>
+      <div id="record" class="slab"><i data-icon="trophy"></i>BEST <span id="best">0</span></div>
+      <div id="scoreBox" hidden>
+        <div class="slab">AURA <span id="score">0</span></div>
+        <div id="streak" hidden></div>
+      </div>
+      <div id="timeBox" hidden>
+        <div class="slab"><i data-icon="clock"></i><span id="time">30</span></div>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+      <div class="settings">
+        <button class="slab square" id="sound" title="Mute sound (M)" aria-label="Mute sound"><i data-icon="loud"></i><i data-icon="quiet" hidden></i></button>
+        <button class="slab square" id="fullscreen" title="Full screen (F)" aria-label="Full screen"><i data-icon="expand"></i><i data-icon="shrink" hidden></i></button>
+        <button class="slab square" id="pauseBtn" title="Pause (Esc)" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+      </div>
+    </header>
+
+    <section id="menu">
+      <h1 aria-label="Aura Farmer"><canvas id="titleArt" width="154" height="86" aria-hidden="true"></canvas></h1>
+      <button id="playBtn" class="push primary"><i data-icon="play"></i>PLAY</button>
+      <button id="helpBtn" class="push paper"><i data-icon="book"></i>HOW TO PLAY</button>
+    </section>
+
+    <section id="round" hidden aria-label="Game">
+      <div id="situation" class="slab" aria-live="polite"></div>
+      <div id="reaction" hidden><div id="verdict"></div><strong id="points"></strong></div>
+      <div id="rush" hidden>DOUBLE AURA!</div>
+      <div id="choices">
+        <button class="push paper" data-side="0"><kbd><i data-icon="left"></i></kbd><span></span></button>
+        <button class="push paper" data-side="1"><span></span><kbd><i class="flip" data-icon="left"></i></kbd></button>
+      </div>
+      <div id="countdown" hidden></div>
+    </section>
+
+    <dialog id="popup" aria-labelledby="modalTitle" class="slab">
+      <button id="closeBtn" class="square" aria-label="Close"><i data-icon="close"></i></button>
+      <h2 id="modalTitle"></h2>
+      <div id="help" hidden>
+        <p>You've got <em>30 seconds</em>. Pick the cooler move in each situation.</p>
+        <p class="controls"><kbd><i data-icon="left"></i></kbd><kbd><i class="flip" data-icon="left"></i></kbd> or <kbd>A</kbd><kbd>D</kbd></p>
+        <p>Use the keys or tap a choice.</p>
+        <div class="rules">
+          <p><span class="green">Cool</span> +100 aura. Every 3 in a row boosts your multiplier, up to 5x.</p>
+          <p><span class="red">Cringe</span> −150 aura. Bye, streak.</p>
+          <p><em>Last 5 seconds</em> Double gains!</p>
+        </div>
+        <button class="push primary" id="readyBtn"><i data-icon="play"></i>PLAY</button>
+      </div>
+      <div id="paused" hidden>
+        <button class="push primary" id="resumeBtn"><i data-icon="play"></i>RESUME</button>
+        <button class="push paper" id="restartBtn">RESTART</button>
+        <button class="plain" id="leaveBtn">MAIN MENU</button>
+      </div>
+      <div id="result" hidden>
+        <div id="rank"></div>
+        <div id="total"></div>
+        <div id="recordLine"></div>
+        <div class="stats">
+          <div><strong id="hits" class="green"></strong>COOL</div>
+          <div><strong id="misses" class="red"></strong>CRINGE</div>
+          <div><strong id="longest"></strong>BEST STREAK</div>
+        </div>
+        <div class="resultButtons">
+          <button class="push paper" id="homeBtn" title="Main menu" aria-label="Main menu"><i data-icon="home"></i></button>
+          <button class="push primary" id="againBtn">PLAY AGAIN</button>
+        </div>
+        <button id="copyBtn" class="plain"><i data-icon="copy"></i><span>Copy score</span></button>
+        <textarea id="shareText" aria-label="Select and copy your result" readonly hidden></textarea>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
